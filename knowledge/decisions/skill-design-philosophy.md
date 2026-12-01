@@ -7,10 +7,11 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-10-07T07:53:13Z }
 status: draft
 sources:
   - id: memory
-    resource: ../../.claude/memory/skill-design-philosophy.md
+    resource: https://github.com/mikersays/mikersays-plugins/blob/master/.claude/memory/skill-design-philosophy.md
     title: Preserved session context on skill design
+    last_modified: "2026-07-29T23:53:38-07:00"
   - id: claude-md
-    resource: ../../CLAUDE.md
+    resource: https://github.com/mikersays/mikersays-plugins/blob/master/CLAUDE.md
     title: SKILL.md format section
 ---
 
@@ -28,5 +29,5 @@ sources:
 
 An audit of all 24 skills on 2026-07-29 found the corpus about 95% lean.[^memory]
 
-[^memory]: .claude/memory/skill-design-philosophy.md
-[^claude-md]: CLAUDE.md
+[^memory]: Preserved session context on skill design
+[^claude-md]: SKILL.md format section
