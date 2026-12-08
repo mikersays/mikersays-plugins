@@ -3,7 +3,9 @@ type: Reference
 title: Plugin catalog
 description: The 13 plugins in the marketplace, with their versions, skills, slash commands, and bundled helpers, plus the plugins that were removed; read it to find which plugin owns a skill.
 tags: [plugins, catalog, marketplace]
-generated: { by: claude-code/claude-opus-5-5, at: "2026-12-01T14:53:46Z" }
+generated: { by: claude-code/claude-opus-5-5, at: "2026-12-08T06:01:39Z" }
+verified:
+  - { by: claude-code/claude-opus-5-5, at: "2026-12-08T06:02:38Z" }
 status: draft
 sources:
   - id: claude-md
@@ -20,6 +22,10 @@ sources:
   - id: git-log
     resource: https://github.com/mikersays/mikersays-plugins/commits/master
     title: Commit history of the master branch
+  - id: shared-browser-cli
+    resource: https://github.com/mikersays/mikersays-plugins/blob/master/plugins/shared-browser/scripts/shared-browser
+    title: shared-browser bash CLI, usage text and command dispatch
+    last_modified: "2026-11-26T11:46:33-08:00"
 ---
 
 # Plugins
@@ -51,7 +57,7 @@ Some plugins ship code next to their skills:[^claude-md]
 * `tech-writer`: `skills/tech-writer/scripts/en_gb_to_en_us.py` (a dialect pass) and `skills/tech-writer/scripts/fact_check.py` (lists literals and qualifiers that a rewrite lost). Both are stdlib-only. `SKILL.md` only routes; the rules live in `rules-google.md` and `rules-ste.md`, and exactly one rule file loads per run. The plugin also ships a subagent at `agents/tech-writer.md`.[^manifests]
 * `okf`: `scripts/okf.py` (stdlib, with `--selftest`) runs validate, index, and log. `references/okf-spec.md` is the condensed spec that every skill reads.
 * `lipsync`: twelve standalone scripts in `scripts/`, each with `--selftest`. Seven declare their dependencies in a PEP 723 header for `uv run`. `skills/lipsync-device/assets/device/` holds the C99 player (`pn_player.h`, `pn_player.c`), the simulator source, and a PlatformIO example project with 13 native unit tests. The skills never flash a device or open its serial port without asking the user.
-* `shared-browser`: the bash 3.2+ CLI `scripts/shared-browser` (`up`, `down`, `status`, `password`, `tunnel`, `mcp`, `logs`, `uninstall`, `doctor`) and `container/` with the Dockerfile. See [shared-browser design decisions](/decisions/shared-browser-design.md).
+* `shared-browser`: the bash 3.2+ CLI `scripts/shared-browser` (`up`, `down`, `restart`, `status`, `password`, `url`, `tunnel`, `mcp`, `logs`, `uninstall`, `doctor`, `version`)[^shared-browser-cli] and `container/` with the Dockerfile. See [shared-browser design decisions](/decisions/shared-browser-design.md).
 * `gh-pages` and `bootcamp`: identical copies of `diagram-zoom.js`, `diagram-zoom.css`, and `references/mermaid-diagrams.md`. See [Validate the marketplace](/validation.md).
 
 # Removed plugins
@@ -67,3 +73,4 @@ Each removal dropped the plugin directory, the marketplace entries, the docs, an
 [^claude-md]: Repository agent guidance, "Existing Plugins" section
 [^readme]: Repository README, "Plugins" table
 [^git-log]: Commit history of the master branch
+[^shared-browser-cli]: shared-browser bash CLI, usage text and command dispatch

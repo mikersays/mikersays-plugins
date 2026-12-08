@@ -4,6 +4,8 @@ title: Validate the marketplace
 description: What scripts/validate.py checks, where it runs, and how to keep the shared diagram assets identical.
 tags: [validation, ci]
 generated: { by: claude-code/claude-opus-5-5, at: "2026-12-01T14:53:46Z" }
+verified:
+  - { by: claude-code/claude-opus-5-5, at: "2026-12-08T06:02:38Z" }
 status: draft
 sources:
   - id: claude-md

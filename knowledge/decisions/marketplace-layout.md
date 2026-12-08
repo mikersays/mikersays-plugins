@@ -3,7 +3,9 @@ type: Policy
 title: Marketplace layout decisions
 description: Why the marketplace keeps three registry files, both CLAUDE.md and AGENTS.md, a per-plugin copy of shared assets, and a maintenance plugin that end users never see; read before changing the repository layout or the sync surfaces.
 tags: [marketplace, layout, codex, claude-code]
-generated: { by: claude-code/claude-opus-5-5, at: "2026-12-01T14:53:46Z" }
+generated: { by: claude-code/claude-opus-5-5, at: "2026-12-08T06:01:39Z" }
+verified:
+  - { by: claude-code/claude-opus-5-5, at: "2026-12-08T06:02:38Z" }
 status: draft
 sources:
   - id: claude-md
@@ -31,7 +33,7 @@ sources:
 * **Each plugin carries its own copy of a shared asset.** Plugins install independently and cannot share files. `gh-pages` and `bootcamp` therefore each ship `diagram-zoom.js`, `diagram-zoom.css`, and `mermaid-diagrams.md`, and the validator fails when the copies diverge.[^claude-md][^validate]
 * **`maintenance` is for the owner only.** All three registries list it. `INSTALL.md`, `UNINSTALL.md`, and `docs/index.html` leave it out, and the validator exempts it from the sync-surface checks. In the Codex registry its `policy.installation` is `NOT_AVAILABLE`.[^sync-docs][^validate][^codex-registry]
 * **`pr` and `slop` install by default in Codex.** Their Codex `policy.installation` is `INSTALLED_BY_DEFAULT`. The other user-facing plugins are `AVAILABLE`.[^codex-registry]
-* **Manifests are the source of truth for the docs.** `/sync-docs` reads each `plugin.json` and rewrites `README.md`, `INSTALL.md`, `UNINSTALL.md`, `docs/index.html`, and the three registry files to match `plugins/` on disk. The `install-marketplace` and `uninstall-marketplace` skills build their plugin lists at run time, so `/sync-docs` leaves them alone.[^sync-docs]
+* **Manifests are the source of truth for the docs.** `/sync-docs` reads each `plugin.json`, then adds and removes entries in `README.md`, `INSTALL.md`, `UNINSTALL.md`, `docs/index.html`, and the three registry files so that they match `plugins/` on disk. It keeps the hand-tuned text of existing entries and the hand-tuned `policy` and `category` values in the Codex registries. The `install-marketplace` and `uninstall-marketplace` skills build their plugin lists at run time, so `/sync-docs` leaves them alone.[^sync-docs]
 * **No build step.** The validator is stdlib-only Python 3.9+, so the repository needs no install step.[^claude-md]
 
 [^claude-md]: Repository agent guidance
